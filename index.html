@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Blackjack 21</title>
+<meta name="description" content="Jeu de blackjack gratuit en argent fictif : 500 € pour commencer, sur ordinateur et téléphone.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a3528">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Blackjack">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Limelight&family=Outfit:wght@400;600;700&display=swap">
+<link rel="preload" as="image" href="cartes.webp" type="image/webp">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="defs"></div>
+<main id="home">
+  <div class="intro">
+    <div class="mark" data-logo></div>
+    <h1>Blackjack</h1>
+    <p class="lead">Tu t’assieds à la table avec 500 €. Si tu tombes à zéro, la banque te remet 100 € et la partie continue.</p>
+    <div class="cta">
+      <button id="play" class="btn gold" type="button">Jouer</button>
+      <button class="btn line" type="button" data-rules>Règles du jeu</button>
+    </div>
+    <p class="note">Argent fictif, aucun gain réel.</p>
+  </div>
+  <div class="scene" aria-hidden="true"><div id="art"></div></div>
+</main>
+
+<main id="game" hidden>
+  <header>
+    <button id="quit" class="brand" type="button" aria-label="Retour à l’accueil"><span data-logo></span></button>
+    <div class="bank"><span>Solde</span><strong id="bank"></strong></div>
+    <div class="tools">
+      <button id="sound" class="icon" type="button"></button>
+      <button class="icon" type="button" data-rules aria-label="Règles et statistiques"><svg viewBox="0 0 24 24"><path d="M9 9a3 3 0 1 1 4.6 2.5c-1 .7-1.6 1.2-1.6 2.5M12 17.5v.1"/></svg></button>
+    </div>
+  </header>
+  <section id="table" aria-label="Table de jeu">
+    <div class="felt"></div>
+    <div class="seat"><div id="dealer" class="cards"></div><div class="tag"><span>Banque</span><b id="dtotal"></b></div></div>
+    <div id="msg" role="status"></div>
+    <div id="hands"></div>
+  </section>
+  <footer id="controls"></footer>
+</main>
+
+<dialog id="rules" aria-labelledby="rt">
+  <h2 id="rt" tabindex="-1" autofocus>Règles du jeu</h2>
+  <ul>
+    <li>Approche-toi de 21 sans dépasser, et bats la main de la banque.</li>
+    <li>Roi, dame et valet valent 10. L’as vaut 1 ou 11.</li>
+    <li>Un as et une carte à 10 dès la donne : blackjack, payé 3 pour 2 et arrondi à l’euro supérieur.</li>
+    <li>La banque tire jusqu’à 16 et reste à 17.</li>
+    <li>Doubler : tu doubles la mise et reçois une seule carte.</li>
+    <li>Partager : deux cartes de même valeur forment deux mains, jusqu’à quatre. Des as partagés reçoivent une carte chacun.</li>
+    <li>Égalité : ta mise est rendue. Le sabot contient 6 jeux.</li>
+  </ul>
+  <dl id="stats"></dl>
+  <div class="row">
+    <button id="anim" class="btn small" type="button"></button>
+    <button id="reset" class="btn small" type="button">Repartir à 500 €</button>
+    <button id="close" class="btn gold small" type="button">Fermer</button>
+  </div>
+</dialog>
+
+<script src="cards.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
